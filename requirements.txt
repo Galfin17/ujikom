@@ -1,0 +1,15 @@
+# ===========================================
+# Requirements untuk Aplikasi Kasir (POS)
+# UJIKOM 2026
+# ===========================================
+
+# Framework utama
+Django==6.0.2
+
+# Database connector MySQL
+mysqlclient==2.2.8
+
+# ===========================================
+# Cara Install:
+# pip install -r requirements.txt
+# ===========================================

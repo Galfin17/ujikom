@@ -1,0 +1,106 @@
+{% extends 'base.html' %}
+{% load humanize %}
+
+{% block title %}Detail Transaksi {{ transaction.code }} - Kasir App{% endblock %}
+
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <h2><i class="bi bi-receipt me-2"></i>Detail Transaksi</h2>
+    <div>
+        <a href="{% url 'print_receipt' transaction.pk %}" class="btn btn-outline-primary" target="_blank">
+            <i class="bi bi-printer"></i> Cetak Struk
+        </a>
+        <a href="{% url 'transaction_list' %}" class="btn btn-outline-secondary">
+            <i class="bi bi-arrow-left"></i> Kembali
+        </a>
+    </div>
+</div>
+
+<div class="row">
+    <div class="col-md-8">
+        <div class="card mb-4">
+            <div class="card-header">
+                <i class="bi bi-list-ul me-2"></i>Item Transaksi
+            </div>
+            <div class="card-body p-0">
+                <div class="table-responsive">
+                    <table class="table table-hover mb-0">
+                        <thead class="table-light">
+                            <tr>
+                                <th>Produk</th>
+                                <th class="text-end">Harga</th>
+                                <th class="text-center">Qty</th>
+                                <th class="text-end">Subtotal</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for item in transaction.items.all %}
+                            <tr>
+                                <td>{{ item.product_name }}</td>
+                                <td class="text-end">{{ item.formatted_price }}</td>
+                                <td class="text-center">{{ item.quantity }}</td>
+                                <td class="text-end"><strong>{{ item.formatted_subtotal }}</strong></td>
+                            </tr>
+                            {% endfor %}
+                        </tbody>
+                        <tfoot class="table-light">
+                            <tr>
+                                <td colspan="3" class="text-end"><strong>Total:</strong></td>
+                                <td class="text-end"><strong class="fs-5">{{ transaction.formatted_total }}</strong></td>
+                            </tr>
+                        </tfoot>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <div class="col-md-4">
+        <div class="card">
+            <div class="card-header">
+                <i class="bi bi-info-circle me-2"></i>Informasi Transaksi
+            </div>
+            <div class="card-body">
+                <table class="table table-borderless mb-0">
+                    <tr>
+                        <td class="text-muted">Kode:</td>
+                        <td class="text-end"><strong>{{ transaction.code }}</strong></td>
+                    </tr>
+                    <tr>
+                        <td class="text-muted">Waktu:</td>
+                        <td class="text-end">{{ transaction.created_at|date:"d/m/Y H:i:s" }}</td>
+                    </tr>
+                    <tr>
+                        <td class="text-muted">Jumlah Item:</td>
+                        <td class="text-end">{{ transaction.items.count }} item</td>
+                    </tr>
+                    <tr>
+                        <td colspan="2"><hr class="my-2"></td>
+                    </tr>
+                    <tr>
+                        <td class="text-muted">Total:</td>
+                        <td class="text-end"><strong class="text-primary fs-5">{{ transaction.formatted_total }}</strong></td>
+                    </tr>
+                    <tr>
+                        <td class="text-muted">Bayar:</td>
+                        <td class="text-end">{{ transaction.formatted_payment }}</td>
+                    </tr>
+                    <tr>
+                        <td class="text-muted">Kembalian:</td>
+                        <td class="text-end">{{ transaction.formatted_change }}</td>
+                    </tr>
+                    {% if transaction.notes %}
+                    <tr>
+                        <td colspan="2"><hr class="my-2"></td>
+                    </tr>
+                    <tr>
+                        <td class="text-muted">Catatan:</td>
+                        <td class="text-end">{{ transaction.notes }}</td>
+                    </tr>
+                    {% endif %}
+                </table>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

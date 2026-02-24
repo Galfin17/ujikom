@@ -1,0 +1,40 @@
+{% extends 'base.html' %}
+
+{% block title %}Hapus Kategori - Kasir App{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-md-6">
+        <div class="card">
+            <div class="card-header bg-danger text-white">
+                <h5 class="mb-0"><i class="bi bi-exclamation-triangle me-2"></i>Konfirmasi Hapus</h5>
+            </div>
+            <div class="card-body text-center">
+                <div class="mb-4">
+                    <i class="bi bi-tags fs-1 text-secondary d-block mb-3"></i>
+                    <h5>{{ category.name }}</h5>
+                    {% if category.description %}
+                        <p class="text-muted">{{ category.description }}</p>
+                    {% endif %}
+                </div>
+                
+                <p class="text-danger">
+                    <i class="bi bi-exclamation-circle"></i>
+                    Apakah Anda yakin ingin menghapus kategori ini?<br>
+                    <small>Produk dalam kategori ini tidak akan dihapus, tapi kategorinya akan menjadi kosong.</small>
+                </p>
+                
+                <form method="post" class="d-inline">
+                    {% csrf_token %}
+                    <a href="{% url 'category_list' %}" class="btn btn-outline-secondary me-2">
+                        <i class="bi bi-x-lg"></i> Batal
+                    </a>
+                    <button type="submit" class="btn btn-danger">
+                        <i class="bi bi-trash"></i> Ya, Hapus
+                    </button>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
